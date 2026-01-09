@@ -12,6 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('products', function (Blueprint $table) {
+            $table->foreignId('label_id')->nullable()->references('id')->on('labels');
+
             $table->string('code')->primary();
             $table->string('name');
             $table->integer('price');
@@ -20,8 +22,6 @@ return new class extends Migration
         });
 
         Schema::create('labels', function (Blueprint $table) {
-            $table->index(['product_code', 'path']);
-
             $table->foreign('product_code')->references('code')->on('products');
             $table->string('path');
             $table->timestamps();
