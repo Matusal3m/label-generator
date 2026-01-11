@@ -12,18 +12,19 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('products', function (Blueprint $table) {
-            $table->foreignId('label_id')->nullable()->references('id')->on('labels');
-
             $table->string('code')->primary();
             $table->string('name');
             $table->integer('price');
             $table->string('unit');
             $table->timestamps();
+
+            $table->foreignId('label_id')->nullable()->references('id')->on('labels');
         });
 
         Schema::create('labels', function (Blueprint $table) {
-            $table->foreign('product_code')->references('code')->on('products');
+            $table->increments('id');
             $table->string('path');
+            $table->foreignId('product_code')->references('code')->on('products');
             $table->timestamps();
         });
     }
