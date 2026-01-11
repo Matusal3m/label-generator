@@ -13,6 +13,7 @@ class ProductsTable extends Component
     use WithPagination;
 
     public ?string $search = null;
+    public ?int $quantity = 10;
 
     public function render(): View
     {
@@ -29,9 +30,11 @@ class ProductsTable extends Component
                     function(Builder $query) {
                         return $query->where('name', 'like', "%{$this->search}%");
                     })
-                ->paginate(10)->withQueryString()
+                ->paginate($this->quantity)
+                ->withQueryString()
         ];
 
         return view('livewire.products-table', $data);
     }
 }
+
