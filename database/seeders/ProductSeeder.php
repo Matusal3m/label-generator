@@ -12,7 +12,7 @@ class ProductSeeder extends Seeder
      */
     public function run(): void
     {
-        $csvFile = fopen(base_path("database/csv/products.csv"), "r");
+        $csvFile = fopen(base_path("database/csv/products-sample.csv"), "r");
 
         $firstLine = true;
         while (($data = fgetcsv($csvFile, null, ";")) !== FALSE) {
