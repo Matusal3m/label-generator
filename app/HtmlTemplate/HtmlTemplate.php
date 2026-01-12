@@ -6,14 +6,21 @@ abstract class HtmlTemplate
 {
     protected string $defaultStyles = '
         * {
-          box-sizing: border-box;
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        @page {
+            size: 50mm 30mm;
+            margin: 0;
         }
 
         body {
-          margin: 0;
-          padding: 0;
-          background: #000;
-          font-family: Arial, Helvetica, sans-serif;
+            width: 50mm;
+            height: 30mm;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 8pt;
         }
     ';
 
@@ -47,8 +54,10 @@ abstract class HtmlTemplate
     public function content(): string
     {
         $html = '
-            <html>
+            <!DOCTYPE html>
+            <html lang="pt-BR">
                 <head>
+                    <meta charset="UTF-8">
                     <style>
                         ' . $this->getStyles() . '
                     </style>

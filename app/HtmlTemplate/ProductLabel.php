@@ -1,81 +1,89 @@
 <?php
 
-use App\HtmlTemplate\HtmlTemplate;
+namespace App\HtmlTemplate;
 
 class ProductLabel extends HtmlTemplate
 {
     protected function getStyles(): string
     {
         return '
-            ' . $this->defaultStyles . '
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-            .etiqueta {
-              width: 100mm;
-              height: 50mm;
+        @page {
+            size: 50mm 30mm;
+            margin: 0;
+        }
 
-              background: #0f0f0f;
-              color: #eaeaea;
+        html, body {
+            height: 95%;
+            overflow: hidden;
+            font-family: Arial, Helvetica, sans-serif;
+        }
 
-              border: 1.5mm solid #dcdcdc;
-              border-radius: 6mm;
+        .etiqueta {
+            position: relative;
+            height: 95%;
+            padding: 2%;
+            overflow: hidden;
+        }
 
-              padding: 6mm;
+        .code {
+            position: absolute;
+            top: 2%;
+            right: 2%;
+            font-size: 0.7em;
+            white-space: nowrap;
+        }
 
-              display: flex;
-              flex-direction: column;
-              justify-content: space-between;
-            }
+        .name {
+            position: absolute;
+            top: 18%;
+            left: 2%;
+            right: 2%;
 
-            .produto {
-              font-size: 5mm;
-              text-align: center;
-              line-height: 1.2;
-              word-break: break-word;
-            }
+            font-size: 0.7em;
+            font-weight: bold;
+            line-height: 1.1;
 
-            .rodape {
-              display: flex;
-              align-items: flex-end;
-              justify-content: space-between;
-            }
+            height: 20%;
+            overflow: hidden;
+            white-space: nowrap;
+        }
 
-            .unidade {
-              font-size: 4mm;
-              opacity: 0.9;
-            }
+        .price {
+            position: absolute;
+            bottom: 10%;
+            right: 8%;
 
-            .preco {
-              font-size: 14mm;
-              font-weight: bold;
-              letter-spacing: 0.5mm;
-            }
+            font-size: 1.8em;
+            font-weight: bold;
+            white-space: nowrap;
+        }
 
-            .moeda {
-              font-size: 6mm;
-              vertical-align: super;
-              margin-right: 1mm;
-            }
+        .unit {
+            position: absolute;
+            bottom: 4%;
+            right: 2%;
+
+            font-size: 0.7em;
+            white-space: nowrap;
+        }
         ';
     }
 
     protected function getContent(): string
     {
         return '
-        <div class="etiqueta">
-            <div class="produto">
-                {{name}}
+            <div class="etiqueta">
+                <div class="code">{{code}}</div>
+                <div class="name">{{name}}</div>
+                <div class="price">R$ {{price}}</div>
+                <div class="unit">{{unit}}</div>
             </div>
-
-            <div class="rodape">
-              <div class="unidade">
-                {{unit}}
-              </div>
-
-              <div class="preco">
-                <span class="moeda">R$</span>{{price}}
-              </div>
-            </div>
-        </div>
         ';
     }
 }
